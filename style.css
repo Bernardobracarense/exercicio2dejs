@@ -1,0 +1,162 @@
+:root {
+    --cor-fundo-claro: #f4f4f4;
+    --cor-texto-claro: #333;
+    --cor-primaria-claro: #007bff;
+    --cor-fundo-secundaria-claro: #fff;
+    --cor-borda-claro: #ccc;
+    
+    /* Variáveis padrão (Light Mode) */
+    --cor-fundo: var(--cor-fundo-claro);
+    --cor-texto: var(--cor-texto-claro);
+    --cor-primaria: var(--cor-primaria-claro);
+    --cor-fundo-secundaria: var(--cor-fundo-secundaria-claro);
+    --cor-borda: var(--cor-borda-claro);
+}
+
+.dark-mode {
+    --cor-fundo-escuro: #121212;
+    --cor-texto-escuro: #e0e0e0;
+    --cor-primaria-escuro: #66b2ff;
+    --cor-fundo-secundaria-escuro: #1e1e1e;
+    --cor-borda-escuro: #555;
+    
+    /* Redefine as variáveis para Dark Mode */
+    --cor-fundo: var(--cor-fundo-escuro);
+    --cor-texto: var(--cor-texto-escuro);
+    --cor-primaria: var(--cor-primaria-escuro);
+    --cor-fundo-secundaria: var(--cor-fundo-secundaria-escuro);
+    --cor-borda: var(--cor-borda-escuro);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    transition: background-color 0.3s, color 0.3s;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+header {
+    background-color: var(--cor-fundo-secundaria);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--cor-borda);
+    margin: -20px -20px 20px -20px; /* Expande para borda */
+}
+
+/* --- Estilos Comuns de Botões --- */
+button {
+    background-color: var(--cor-primaria);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+/* --- Modal Style --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.7); 
+}
+
+.modal-content {
+    background-color: var(--cor-fundo-secundaria);
+    margin: 10% auto;
+    padding: 20px;
+    border: 1px solid var(--cor-borda);
+    width: 90%;
+    max-width: 450px;
+    border-radius: 10px;
+}
+
+.close-btn {
+    color: var(--cor-texto);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.close-btn:hover, .close-btn:focus {
+    color: var(--cor-primaria);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* --- Formulário Style --- */
+#cadastroForm label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+#cadastroForm input[type="text"],
+#cadastroForm input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    box-sizing: border-box;
+    border-radius: 5px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+#enviarBtn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* --- GRID de Exibição de Dados Style --- */
+.dados-grid-container {
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+.dados-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Responsivo */
+    gap: 15px; 
+    padding: 20px;
+    border: 1px solid var(--cor-borda); 
+    border-radius: 8px;
+    background-color: var(--cor-fundo-secundaria);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.grid-item {
+    padding: 10px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 5px;
+    color: var(--cor-texto); 
+    word-break: break-word;
+    background-color: var(--cor-fundo);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.grid-item strong {
+    font-weight: bold;
+    display: block; 
+    margin-bottom: 3px;
+    color: var(--cor-primaria);
+}
